@@ -1,0 +1,505 @@
+/* ==================== Global Styles ==================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* ==================== Header ==================== */
+
+.header {
+    background: linear-gradient(135deg, #0a3f66 0%, #0d5a7f 100%);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #1a7fa0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.header h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.mode-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mode-selector label {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.mode-selector select {
+    padding: 8px 12px;
+    border: 1px solid #1a7fa0;
+    border-radius: 4px;
+    background-color: #0d5a7f;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.mode-selector select:hover {
+    background-color: #0e6a95;
+}
+
+/* ==================== Container & Layout ==================== */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+}
+
+.main-layout {
+    display: flex;
+    flex: 1;
+    gap: 0;
+    overflow: hidden;
+}
+
+/* ==================== Sidebar - Info Panel ==================== */
+
+.info-panel {
+    width: 300px;
+    background-color: #252525;
+    border-right: 1px solid #404040;
+    overflow-y: auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.panel-section {
+    padding: 15px;
+    border-bottom: 1px solid #404040;
+}
+
+.panel-section h3 {
+    margin-bottom: 12px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #1a7fa0;
+    font-weight: 600;
+}
+
+.info-item {
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.info-item label {
+    display: block;
+    color: #909090;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.info-item .value {
+    padding: 6px 10px;
+    background-color: #1a1a1a;
+    border: 1px solid #404040;
+    border-radius: 3px;
+    color: #00d4ff;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    word-break: break-all;
+}
+
+/* Status Display */
+.status-display {
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.status-stopped {
+    background-color: #3a2a2a;
+    color: #ff6b6b;
+}
+
+.status-running {
+    background-color: #2a3a2a;
+    color: #4ade80;
+}
+
+.status-paused {
+    background-color: #3a3a2a;
+    color: #fbbf24;
+}
+
+/* Slider */
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.slider-container input[type="range"] {
+    flex: 1;
+    height: 5px;
+    border-radius: 3px;
+    background: #404040;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.slider-container input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #1a7fa0;
+    cursor: pointer;
+    border: 2px solid #0d5a7f;
+}
+
+.slider-container input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #1a7fa0;
+    cursor: pointer;
+    border: 2px solid #0d5a7f;
+}
+
+.slider-container span {
+    color: #00d4ff;
+    font-weight: 600;
+    min-width: 80px;
+    text-align: right;
+    font-size: 12px;
+    font-family: 'Courier New', monospace;
+}
+
+/* Waypoint List */
+.waypoint-list {
+    background-color: #1a1a1a;
+    border: 1px solid #404040;
+    border-radius: 3px;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.waypoint-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    background-color: #2a2a2a;
+    margin-bottom: 4px;
+    border-radius: 2px;
+    font-size: 11px;
+    color: #00d4ff;
+    border: 1px solid #404040;
+}
+
+.waypoint-item.active {
+    background-color: #3a3a1a;
+    border-color: #1a7fa0;
+}
+
+.waypoint-item button {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 0 4px;
+}
+
+.waypoint-item button:hover {
+    color: #ff8b8b;
+}
+
+/* Threats List */
+.threats-list {
+    background-color: #1a1a1a;
+    border: 1px solid #404040;
+    border-radius: 3px;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.obstacle-list {
+    background-color: #1a1a1a;
+    border: 1px solid #404040;
+    border-radius: 3px;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.obstacle-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    background-color: #2a2a2a;
+    margin-bottom: 4px;
+    border-radius: 2px;
+    font-size: 11px;
+    color: #ff9d00;
+    border: 1px solid #ff9d00;
+}
+
+.obstacle-item button {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 0 4px;
+}
+
+.obstacle-item button:hover {
+    color: #ff8b8b;
+}
+
+.threat-item {
+    padding: 8px;
+    background-color: #2a2a2a;
+    margin-bottom: 4px;
+    border-radius: 2px;
+    font-size: 11px;
+    border-left: 3px solid #404040;
+}
+
+.threat-item.YELLOW {
+    border-left-color: #ffff00;
+    background-color: #2a2a1a;
+}
+
+.threat-item.YELLOW .threat-name {
+    color: #ffff00;
+    font-weight: 600;
+}
+
+.threat-item.RED {
+    border-left-color: #ff3333;
+    background-color: #2a1a1a;
+}
+
+.threat-item.RED .threat-name {
+    color: #ff3333;
+    font-weight: 700;
+    animation: pulse 1s infinite;
+}
+
+.threat-name {
+    color: #1aff1a;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.threat-detail {
+    color: #aaaaaa;
+    font-size: 10px;
+    margin: 1px 0;
+}
+
+/* Control Groups & Buttons */
+.control-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 8px 12px;
+    border: 1px solid #404040;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+    flex: 1;
+    min-width: 60px;
+}
+
+.btn-primary {
+    background-color: #0d5a7f;
+    color: #ffffff;
+    border-color: #1a7fa0;
+}
+
+.btn-primary:hover {
+    background-color: #0e6a95;
+    box-shadow: 0 0 8px rgba(26, 127, 160, 0.5);
+}
+
+.btn-primary:active {
+    background-color: #0a4a6f;
+}
+
+.btn-secondary {
+    background-color: #3a3a3a;
+    color: #c0c0c0;
+    border-color: #505050;
+}
+
+.btn-secondary:hover {
+    background-color: #4a4a4a;
+    border-color: #606060;
+}
+
+.btn-accent {
+    background-color: #0d7f4a;
+    color: #ffffff;
+    border-color: #0d9f6a;
+}
+
+.btn-accent:hover {
+    background-color: #0f9f5a;
+    box-shadow: 0 0 8px rgba(13, 159, 106, 0.5);
+}
+
+.btn-warning {
+    background-color: #7f6a0d;
+    color: #ffffff;
+    border-color: #9f8d0d;
+}
+
+.btn-warning:hover {
+    background-color: #9f8d0d;
+    box-shadow: 0 0 8px rgba(159, 141, 13, 0.5);
+}
+
+.btn-danger {
+    background-color: #7a2a2a;
+    color: #ff8888;
+    border-color: #9a3a3a;
+}
+
+.btn-danger:hover {
+    background-color: #9a3a3a;
+    box-shadow: 0 0 8px rgba(154, 58, 58, 0.5);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==================== Chart Container ==================== */
+
+.chart-container {
+    flex: 1;
+    background: linear-gradient(135deg, #0a1e2e 0%, #16213e 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+#navigationChart {
+    flex: 1;
+    display: block;
+    cursor: crosshair;
+    background-color: #0a1e2e;
+}
+
+.canvas-info {
+    padding: 8px 15px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #909090;
+    font-size: 12px;
+    text-align: center;
+    border-top: 1px solid #404040;
+}
+
+/* ==================== Scrollbar Styles ==================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #505050;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #606060;
+}
+
+/* ==================== Responsive Design ==================== */
+
+@media (max-width: 1200px) {
+    .info-panel {
+        width: 250px;
+    }
+
+    .panel-section {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-layout {
+        flex-direction: column;
+    }
+
+    .info-panel {
+        width: 100%;
+        max-height: 250px;
+        border-right: none;
+        border-bottom: 1px solid #404040;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .header h1 {
+        font-size: 18px;
+    }
+}
+
+/* ==================== Animations ==================== */
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.pulse {
+    animation: pulse 1s infinite;
+}
